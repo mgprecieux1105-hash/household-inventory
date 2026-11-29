@@ -1,98 +1,83 @@
-import * as Device from 'expo-device';
-import { Platform, StyleSheet } from 'react-native';
+import { Platform, StyleSheet, Text, useColorScheme, View } from 'react-native';
 import { SafeAreaView } from 'react-native-safe-area-context';
 
-import { AnimatedIcon } from '@/components/animated-icon';
-import { HintRow } from '@/components/hint-row';
-import { ThemedText } from '@/components/themed-text';
-import { ThemedView } from '@/components/themed-view';
-import { WebBadge } from '@/components/web-badge';
-import { BottomTabInset, MaxContentWidth, Spacing } from '@/constants/theme';
+import { Colors, MaxContentWidth, Radius, Spacing, Typography } from '@/constants/theme';
+import { publicEnv } from '@/lib/env';
 
-function getDevMenuHint() {
-  if (Platform.OS === 'web') {
-    return <ThemedText type="small">use browser devtools</ThemedText>;
-  }
-  if (Device.isDevice) {
-    return (
-      <ThemedText type="small">
-        shake device or press <ThemedText type="code">m</ThemedText> in terminal
-      </ThemedText>
-    );
-  }
-  const shortcut = Platform.OS === 'android' ? 'cmd+m (or ctrl+m)' : 'cmd+d';
+/**
+ * Écran d'accueil provisoire du socle (phase 1). Il n'affiche aucune donnée
+ * fictive : seulement l'état réel de la configuration. Il sera remplacé par
+ * la connexion (phase 3) puis le tableau de bord.
+ */
+export default function HomeScreen() {
+  const c = Colors[useColorScheme() === 'dark' ? 'dark' : 'light'];
+  const platform = Platform.OS === 'web' ? 'Version web' : Platform.OS === 'android' ? 'Android' : 'iOS';
+
   return (
-    <ThemedText type="small">
-      press <ThemedText type="code">{shortcut}</ThemedText>
-    </ThemedText>
+    <SafeAreaView style={[styles.root, { backgroundColor: c.background }]}>
+      <View style={styles.content}>
+        <Text accessibilityRole="header" style={[Typography.title, { color: c.text }]}>
+          Household Inventory
+        </Text>
+        <Text style={[Typography.body, { color: c.textSecondary }]}>
+          Gestion du stock alimentaire de la maison.
+        </Text>
+
+        <View style={[styles.card, { backgroundColor: c.surface, borderColor: c.border }]}>
+          <Text style={[Typography.heading, { color: c.text }]}>État de l’installation</Text>
+          <Row label="Plateforme" value={platform} colors={c} />
+          <Row
+            label="Connexion au serveur"
+            value={publicEnv.ok ? 'Configurée' : 'Non configurée'}
+            tone={publicEnv.ok ? 'success' : 'danger'}
+            colors={c}
+          />
+          {!publicEnv.ok && (
+            <Text style={[Typography.caption, { color: c.textSecondary }]}>
+              Variables manquantes : {publicEnv.missing.join(', ')}
+            </Text>
+          )}
+        </View>
+      </View>
+    </SafeAreaView>
   );
 }
 
-export default function HomeScreen() {
+function Row({
+  label,
+  value,
+  tone,
+  colors,
+}: {
+  label: string;
+  value: string;
+  tone?: 'success' | 'danger';
+  colors: (typeof Colors)['light'] | (typeof Colors)['dark'];
+}) {
   return (
-    <ThemedView style={styles.container}>
-      <SafeAreaView style={styles.safeArea}>
-        <ThemedView style={styles.heroSection}>
-          <AnimatedIcon />
-          <ThemedText type="title" style={styles.title}>
-            Welcome to&nbsp;Expo
-          </ThemedText>
-        </ThemedView>
-
-        <ThemedText type="code" style={styles.code}>
-          get started
-        </ThemedText>
-
-        <ThemedView type="backgroundElement" style={styles.stepContainer}>
-          <HintRow
-            title="Try editing"
-            hint={<ThemedText type="code">src/app/index.tsx</ThemedText>}
-          />
-          <HintRow title="Dev tools" hint={getDevMenuHint()} />
-          <HintRow
-            title="Fresh start"
-            hint={<ThemedText type="code">npm run reset-project</ThemedText>}
-          />
-        </ThemedView>
-
-        {Platform.OS === 'web' && <WebBadge />}
-      </SafeAreaView>
-    </ThemedView>
+    <View style={styles.row}>
+      <Text style={[Typography.body, { color: colors.textSecondary }]}>{label}</Text>
+      <Text style={[Typography.body, { color: tone ? colors[tone] : colors.text, fontWeight: '600' }]}>{value}</Text>
+    </View>
   );
 }
 
 const styles = StyleSheet.create({
-  container: {
+  root: { flex: 1 },
+  content: {
     flex: 1,
-    justifyContent: 'center',
-    flexDirection: 'row',
-  },
-  safeArea: {
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    alignItems: 'center',
-    gap: Spacing.three,
-    paddingBottom: BottomTabInset + Spacing.three,
+    width: '100%',
     maxWidth: MaxContentWidth,
+    alignSelf: 'center',
+    padding: Spacing.lg,
+    gap: Spacing.md,
   },
-  heroSection: {
-    alignItems: 'center',
-    justifyContent: 'center',
-    flex: 1,
-    paddingHorizontal: Spacing.four,
-    gap: Spacing.four,
+  card: {
+    marginTop: Spacing.lg,
+    padding: Spacing.md,
+    borderRadius: Radius.md,
+    borderWidth: StyleSheet.hairlineWidth,
+    gap: Spacing.sm,
   },
-  title: {
-    textAlign: 'center',
-  },
-  code: {
-    textTransform: 'uppercase',
-  },
-  stepContainer: {
-    gap: Spacing.three,
-    alignSelf: 'stretch',
-    paddingHorizontal: Spacing.three,
-    paddingVertical: Spacing.four,
-    borderRadius: Spacing.four,
-  },
+  row: { flexDirection: 'row', justifyContent: 'space-between', alignItems: 'center', minHeight: 32 },
 });

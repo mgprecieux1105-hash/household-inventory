@@ -1,0 +1,21 @@
+# Suivi des modules
+
+Statuts : NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VALIDATED · BLOCKED
+
+| # | Module | Statut | Remarques |
+| --- | --- | --- | --- |
+| 0 | Socle (projet, CI, déploiement) | IN PROGRESS | Code et tests prêts ; dépôt, projet Supabase, déploiement web et premier APK en attente |
+| 1 | Authentification | NOT STARTED | Client et stockage de session prêts |
+| 2 | Foyers | IMPLEMENTED (base) | Côté base uniquement, testé ; pas encore d'écrans |
+| 3 | Rôles et permissions | IMPLEMENTED (base) | Côté base uniquement, testé ; pas encore d'écrans |
+| 4 | Tableau de bord | NOT STARTED | |
+| 5 | Inventaire | NOT STARTED | |
+| 6 | Quantités intelligentes | NOT STARTED | |
+| 7 | Consommation | NOT STARTED | |
+| 8 | Inventaire périodique | NOT STARTED | |
+| 9 | Listes de courses | NOT STARTED | |
+| 10 | Historique et statistiques | NOT STARTED | |
+| 11 | Notifications | NOT STARTED | |
+| 12 | Administration | NOT STARTED | |
+
+Aucun module n'est VALIDATED : la validation se fait sur les deux téléphones de référence.
