@@ -39,6 +39,7 @@ const server = http.createServer((req, res) => {
       return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: JSON.stringify({ access_token: jwt, token_type: 'bearer', expires_in: 3600, expires_at: now + 3600, refresh_token: 'r', user }) });
     }
     if (url.includes('/rest/v1/profiles')) return route.fulfill({ status: 200, headers: cors, contentType: 'application/vnd.pgrst.object+json', body: JSON.stringify({ id: 'u1', display_name: 'Lylia' }) });
+    if (url.includes('/rest/v1/household_members')) return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '[]' });
     if (url.includes('/rest/v1/households')) return route.fulfill({ status: 200, headers: cors, contentType: 'application/json', body: '[]' });
     if (url.includes('/auth/v1/logout')) return route.fulfill({ status: 204, headers: cors });
     return route.fulfill({ status: 404, headers: cors, body: '{}' });
@@ -57,7 +58,7 @@ const server = http.createServer((req, res) => {
   await page.getByText('E-mail ou mot de passe incorrect.').waitFor();
   await page.getByRole('button', { name: 'Se connecter' }).click();
   await page.getByText('Bonjour, Lylia').waitFor();
-  await page.getByText('Connecté').waitFor();
+  await page.getByText('Vos foyers').waitFor();
   console.log('after login ->', page.url());
   await shot('3-accueil');
   await page.goto('http://localhost:8765/connexion');

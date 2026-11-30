@@ -1,6 +1,17 @@
 # Changelog
 
-## [Non publié] — Phase 2 : design system et authentification
+## [Non publié] — Phase 3 : foyers
+
+### Ajouté
+- Accueil listant mes foyers avec mon rôle ; création d'un foyer.
+- Écran du foyer : membres, quitter le foyer, retirer un membre (avec confirmation), invitations en attente.
+- Invitation par lien à copier ou partager (code dans le fragment `#invitation=`, jamais envoyé au serveur web ; 1 usage, 7 jours, adresse vérifiée en base).
+- Écran « Rejoindre un foyer » : lien ouvert, ou collé à la main (utile depuis l'app Android) ; si l'on n'est pas connecté, l'invitation est reprise après connexion.
+- Composants `ChoiceList` (boutons radio) et `ListItem`.
+- Messages d'erreur serveur : seuls ceux rédigés par nos fonctions SQL sont affichés.
+- Tests : règles de rôles, liens d'invitation, erreurs ; parcours web simulé `e2e/households-web.cjs`.
+
+## Phase 2 : design system et authentification
 
 ### Ajouté
 - Design system : jetons complétés (surfaces d'état, focus, libellés), thème clair/sombre automatique, composants `AppText`, `Button`, `TextField`, `Card`, `Banner`, `Screen`, `LoadingView` (cibles tactiles 44 pt, libellés accessibles, texte agrandissable).
