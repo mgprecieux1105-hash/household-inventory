@@ -35,11 +35,22 @@ jobs:
           for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do
             [ -n "${!v}" ] || { echo "Secret manquant : $v"; exit 1; }
           done
+      - name: Nettoyer et contrôler le jeton (sans l'afficher)
+        run: |
+          # Retire espaces, retours à la ligne et guillemets collés par erreur.
+          TOKEN=$(printf '%s' "$SUPABASE_ACCESS_TOKEN" | tr -d '[:space:]"'"'")
+          echo "::add-mask::$TOKEN"
+          if [[ ! "$TOKEN" =~ ^sbp_[A-Za-z0-9]{40}$ ]]; then
+            echo "Jeton invalide : longueur ${#TOKEN}, commence par sbp_ : $([[ $TOKEN == sbp_* ]] && echo oui || echo non)."
+            echo "Attendu : sbp_ suivi de 40 caractères (jeton personnel Supabase, Account → Access Tokens)."
+            exit 1
+          fi
+          echo "SB_TOKEN=$TOKEN" >> "$GITHUB_ENV"
       # CLI Supabase en version figée (setup-cli interroge l'API GitHub, souvent limitée).
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - run: npx -y supabase@3.4.0 link --project-ref "$SUPABASE_PROJECT_REF"
+      - run: SUPABASE_ACCESS_TOKEN="$SB_TOKEN" npx -y supabase@3.4.0 link --project-ref "$SUPABASE_PROJECT_REF"
       - name: Migrations en attente
-        run: npx -y supabase@3.4.0 migration list --remote --password "$SUPABASE_DB_PASSWORD"
-      - run: npx -y supabase@3.4.0 db push --remote --password "$SUPABASE_DB_PASSWORD" --yes
+        run: SUPABASE_ACCESS_TOKEN="$SB_TOKEN" npx -y supabase@3.4.0 migration list --remote --password "$SUPABASE_DB_PASSWORD"
+      - run: SUPABASE_ACCESS_TOKEN="$SB_TOKEN" npx -y supabase@3.4.0 db push --remote --password "$SUPABASE_DB_PASSWORD" --yes
