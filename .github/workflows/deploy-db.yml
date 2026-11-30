@@ -1,14 +1,11 @@
 name: Déployer les migrations Supabase
 
 # Applique les nouvelles migrations sur le projet Supabase de production.
-# Déclenché à la main (onglet Actions → Run workflow), ou automatiquement
-# après une CI réussie sur main.
+# Méthode de secours, lancée à la main (Actions → Run workflow) : la méthode
+# habituelle passe par le connecteur Supabase de Claude. Nécessite les secrets
+# SUPABASE_ACCESS_TOKEN (compte propriétaire du projet) et SUPABASE_DB_PASSWORD.
 on:
   workflow_dispatch:
-  workflow_run:
-    workflows: [CI]
-    types: [completed]
-    branches: [main]
 
 permissions:
   contents: read
@@ -19,17 +16,14 @@ concurrency:
 
 jobs:
   push:
-    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
     runs-on: ubuntu-latest
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
       # Identifiant du projet (non secret : il figure dans l'URL publique de l'API).
-      SUPABASE_PROJECT_REF: mptqtjxgzlvjlvxtvgey
+      SUPABASE_PROJECT_REF: bbioidwljyflnkygcaxt
     steps:
       - uses: actions/checkout@v4
-        with:
-          ref: ${{ github.event.workflow_run.head_sha || github.sha }}
       - name: Vérifier les secrets
         run: |
           for v in SUPABASE_ACCESS_TOKEN SUPABASE_DB_PASSWORD SUPABASE_PROJECT_REF; do

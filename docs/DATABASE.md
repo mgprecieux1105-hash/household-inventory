@@ -2,7 +2,9 @@
 
 Toutes les modifications du schéma passent par `supabase/migrations/`. Ne jamais modifier le schéma à la main en production.
 
-## Migration 0001 — foyers et droits
+## Migration `20261130094403_core_households` — foyers et droits
+
+Appliquée en production le 30 novembre 2026.
 
 | Table | Rôle | Contraintes principales |
 | --- | --- | --- |

@@ -2,15 +2,27 @@
 
 ## 1. Supabase
 
-1. Créer le projet `household-inventory` en région **eu-west-3 (Paris)**.
-2. Appliquer les migrations de `supabase/migrations/` dans l'ordre.
-3. Auth : activer la confirmation d'e-mail ; durée de vie du jeton d'accès 1 h.
-4. Récupérer l'URL et la clé **publishable** (jamais la clé secrète) pour l'app.
+Projet de production : `household-inventory`, réf. `bbioidwljyflnkygcaxt`, région **eu-west-3 (Paris)**, plan gratuit.
+URL de l'API : `https://bbioidwljyflnkygcaxt.supabase.co`.
+
+### Appliquer une migration
+
+- **Méthode habituelle** : Claude l'applique via le connecteur Supabase (`apply_migration`), puis renomme le fichier local avec la version enregistrée par Supabase (`supabase_migrations.schema_migrations`), pour que l'historique local et distant restent identiques.
+- **Secours** : workflow GitHub « Déployer les migrations Supabase » (lancement manuel), avec les secrets `SUPABASE_ACCESS_TOKEN` (compte propriétaire du projet) et `SUPABASE_DB_PASSWORD`.
+
+Après chaque migration : vérifier les alertes de sécurité (Advisors).
+
+### Réglages Auth à faire dans le tableau de bord
+
+- Confirmation d'e-mail activée.
+- Durée de vie du jeton d'accès : 1 h.
+- URL du site : `https://household-inventory-one.vercel.app`.
 
 ## 2. Version web (iPhone) — Vercel
 
 1. Importer le dépôt dans Vercel (la configuration est dans `vercel.json`).
-2. Variables d'environnement : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+2. Variables d'environnement (déjà configurées) : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
+   Adresse de production : https://household-inventory-one.vercel.app
 3. Chaque push sur `main` redéploie.
 
 ### Installer sur l'iPhone 16

@@ -21,6 +21,12 @@
 - Android : jetons chiffrés par le Keystore (`expo-secure-store`).
 - Web : stockage du navigateur, protégé par une CSP stricte (aucun script tiers ni inline non haché), `frame-ancestors 'none'`, HSTS.
 
+## Alertes Supabase acceptées
+
+| Alerte | Décision |
+| --- | --- |
+| `authenticated_security_definer_function_executable` sur les 6 RPC publiques | Voulu : ce sont les points d'entrée métier. Chacune vérifie `auth.uid()` et les droits avant toute action ; les 18 tests de sécurité le prouvent. |
+
 ## Super-administrateur
 
 Pas encore implémenté. Prévu : accès temporaire (24 h max), justifié, approuvé, journalisé et visible du foyer ; aucun accès permanent.
