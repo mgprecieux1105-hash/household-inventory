@@ -10,11 +10,11 @@ Statuts : NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VALIDATED · BL
 | 2 | Foyers | IMPLEMENTED | Création, liste, membres, quitter/retirer, invitation par lien (copier/partager), rejoindre même sans être connecté ; parcours web simulé |
 | 3 | Rôles et permissions | IN PROGRESS | Base testée ; choix du rôle à l'invitation. Reste : changer un rôle, transférer la propriété, révoquer une invitation |
 | 4 | Tableau de bord | NOT STARTED | |
-| 5 | Inventaire | NOT STARTED | |
-| 6 | Quantités intelligentes | NOT STARTED | |
-| 7 | Consommation | NOT STARTED | |
+| 5 | Inventaire | IMPLEMENTED | Produits (catégorie, emplacement, unité, péremption, stock minimum, note), recherche, filtres, +/− optimiste et idempotent, correction, « tout jeter », historique, suppression journalisée |
+| 6 | Quantités intelligentes | IN PROGRESS | Pas adapté à l'unité (1, 100 g, 0,5 kg…), stock minimum et alerte « à racheter » |
+| 7 | Consommation | IN PROGRESS | Retrait en un geste, motif consommé/jeté/correction tracé ; statistiques à venir |
 | 8 | Inventaire périodique | NOT STARTED | |
-| 9 | Listes de courses | NOT STARTED | |
+| 9 | Listes de courses | IMPLEMENTED | Liste partagée, ajout manuel ou automatique (stock bas), cocher et ranger dans le stock, vider le panier |
 | 10 | Historique et statistiques | NOT STARTED | |
 | 11 | Notifications | NOT STARTED | |
 | 12 | Administration | NOT STARTED | |

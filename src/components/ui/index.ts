@@ -7,3 +7,6 @@ export { AppText, type AppTextProps } from './text';
 export { TextField, type TextFieldHandle, type TextFieldProps } from './text-field';
 export { ChoiceList, type Choice } from './choice-list';
 export { ListItem } from './list-item';
+export { Checkbox } from './checkbox';
+export { Chips } from './chips';
+export { IconButton } from './icon-button';

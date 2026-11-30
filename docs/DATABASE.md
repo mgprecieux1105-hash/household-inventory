@@ -21,6 +21,18 @@ Appliquée en production le 30 novembre 2026.
 
 Un utilisateur ne peut attribuer, modifier ou retirer qu'un rôle **strictement inférieur** au sien. Personne ne modifie son propre rôle. La propriété ne change que par `transfer_ownership`.
 
+## Migration `20261130140000_inventory_shopping` — stock et courses
+
+Appliquée en production le 30 novembre 2026, collée dans l'éditeur SQL de Supabase (elle n'apparaît donc pas dans l'historique des migrations du projet ; vérifier avec la liste des tables).
+
+| Table | Rôle | Contraintes principales |
+| --- | --- | --- |
+| `items` | Produits du stock d'un foyer | Nom 1 à 120 caractères ; catégorie, emplacement et unité dans une liste fixe ; quantité ≥ 0 ; seuil minimal et date de péremption facultatifs ; notes ≤ 500 caractères |
+| `stock_movements` | Historique de chaque variation de stock | Jamais modifié ; motif `creation`, `ajout`, `consommation`, `correction`, `perte` ou `courses` ; `client_id` unique (un même geste rejoué ne compte qu'une fois) ; garde le nom du produit même après sa suppression |
+| `shopping_items` | Liste de courses du foyer | Lien facultatif vers un produit ; un produit n'apparaît qu'une fois parmi les articles non cochés |
+
+Lecture : `inventory.read` pour `items` et `stock_movements`, `shopping.read` pour `shopping_items`. Aucune écriture directe : tout passe par les fonctions de [API.md](API.md).
+
 ## À venir
 
-Produits, lots (`inventory_items`), mouvements de stock (ajout seul), consommations, listes de courses, sessions d'inventaire, notifications : voir le schéma cible dans le document d'architecture validé.
+Sessions d'inventaire, statistiques, notifications : voir le schéma cible dans le document d'architecture validé.

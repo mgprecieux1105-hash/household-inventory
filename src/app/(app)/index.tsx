@@ -8,7 +8,10 @@ import { useMyHouseholds } from '@/features/households/api';
 import { pendingInvite } from '@/features/households/pending-invite';
 import { ROLE_LABEL } from '@/features/households/roles';
 
-/** Accueil : mes foyers. Le tableau de bord du stock viendra avec le module inventaire. */
+// Ouverture directe du foyer au lancement quand il n'y en a qu'un (une fois par session).
+let autoOpened = false;
+
+/** Accueil : mes foyers. */
 export default function HomeScreen() {
   const { session, signOut } = useAuth();
   const profile = useProfile();
@@ -20,6 +23,16 @@ export default function HomeScreen() {
       if (code) router.push('/rejoindre');
     });
   }, []);
+
+  useEffect(() => {
+    // Décidé une seule fois, au premier chargement de la liste.
+    if (autoOpened || !households.data) return;
+    autoOpened = true;
+    if (households.data.length !== 1) return;
+    pendingInvite.read().then((code) => {
+      if (!code) router.push({ pathname: '/foyer/[id]', params: { id: households.data![0].id } });
+    });
+  }, [households.data]);
 
   return (
     <Screen>

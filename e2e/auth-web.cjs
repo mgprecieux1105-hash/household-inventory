@@ -68,7 +68,7 @@ const server = http.createServer((req, res) => {
   await page.getByText('Connexion', { exact: true }).waitFor();
   console.log('after logout ->', page.url());
   await page.getByRole('button', { name: 'Créer un compte' }).click();
-  await page.getByText('Créer un compte', { exact: true }).first().waitFor();
+  await page.getByRole('heading', { name: 'Créer un compte' }).waitFor();
   await page.getByRole('button', { name: 'Créer mon compte' }).click();
   await page.waitForTimeout(300);
   await shot('4-inscription');

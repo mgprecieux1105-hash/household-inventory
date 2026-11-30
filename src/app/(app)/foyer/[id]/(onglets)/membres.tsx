@@ -1,8 +1,9 @@
 import * as Clipboard from 'expo-clipboard';
-import { router, useLocalSearchParams } from 'expo-router';
+import { router } from 'expo-router';
 import { useState } from 'react';
 import { Platform, Share, StyleSheet, View } from 'react-native';
 
+import { useHouseholdId } from '@/features/households/household-context';
 import { AppText, Banner, Button, Card, ChoiceList, ListItem, LoadingView, Screen, TextField } from '@/components/ui';
 import { Spacing } from '@/constants/theme';
 import { authRedirectBase } from '@/constants/app';
@@ -30,7 +31,7 @@ import { serverErrorMessage } from '@/lib/server-errors';
 const dateFr = (iso: string) => new Date(iso).toLocaleDateString('fr-FR', { day: 'numeric', month: 'long' });
 
 export default function HouseholdScreen() {
-  const { id } = useLocalSearchParams<{ id: string }>();
+  const id = useHouseholdId();
   const { session } = useAuth();
   const myId = session?.user.id ?? '';
   const household = useHousehold(id);
@@ -64,7 +65,6 @@ export default function HouseholdScreen() {
 
   return (
     <Screen>
-      <Button variant="ghost" label="‹ Mes foyers" onPress={() => (router.canGoBack() ? router.back() : router.replace('/'))} />
       <AppText variant="title">{me.name}</AppText>
       <AppText tone="secondary">Votre rôle : {ROLE_LABEL[me.role]}</AppText>
 
@@ -126,6 +126,8 @@ export default function HouseholdScreen() {
           ))}
         </Card>
       )}
+
+      <Button variant="ghost" label="‹ Mes foyers" onPress={() => router.replace('/')} />
     </Screen>
   );
 }
