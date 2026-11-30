@@ -24,18 +24,3 @@ export function useProfile() {
     },
   });
 }
-
-/** Foyers dont l'utilisateur est membre (lu à travers la RLS). */
-export function useMyHouseholds() {
-  const { session } = useAuth();
-  const userId = session?.user.id;
-  return useQuery({
-    queryKey: ['households', userId],
-    enabled: !!supabase && !!userId,
-    queryFn: async () => {
-      const { data, error } = await supabase!.from('households').select('id, name').order('name');
-      if (error) throw error;
-      return data as { id: string; name: string }[];
-    },
-  });
-}
