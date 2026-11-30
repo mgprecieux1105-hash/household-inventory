@@ -14,9 +14,16 @@ Après chaque migration : vérifier les alertes de sécurité (Advisors).
 
 ### Réglages Auth à faire dans le tableau de bord
 
-- Confirmation d'e-mail activée.
-- Durée de vie du jeton d'accès : 1 h.
-- URL du site : `https://household-inventory-one.vercel.app`.
+Authentication → **URL Configuration** :
+- Site URL : `https://household-inventory-one.vercel.app`
+- Redirect URLs : `https://household-inventory-one.vercel.app/**` et `https://household-inventory-*-precieux-s-projects.vercel.app/**` (aperçus Vercel)
+
+Authentication → **Sign In / Providers → Email** :
+- Confirm email : activé (par défaut).
+- Minimum password length : 10 (aligné sur l'app).
+
+Les liens reçus par e-mail (confirmation, mot de passe oublié) ouvrent toujours la version web, y compris depuis Android : on se connecte ensuite normalement dans l'app.
+Le service d'e-mail intégré de Supabase est limité à quelques envois par heure : suffisant pour 2 utilisateurs, à remplacer par un SMTP (ex. Brevo, gratuit) si besoin.
 
 ## 2. Version web (iPhone) — Vercel
 
