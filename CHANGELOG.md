@@ -1,6 +1,16 @@
 # Changelog
 
-## [Non publié] — Phase 1 : socle
+## [Non publié] — Phase 2 : design system et authentification
+
+### Ajouté
+- Design system : jetons complétés (surfaces d'état, focus, libellés), thème clair/sombre automatique, composants `AppText`, `Button`, `TextField`, `Card`, `Banner`, `Screen`, `LoadingView` (cibles tactiles 44 pt, libellés accessibles, texte agrandissable).
+- Test automatique des contrastes WCAG AA des deux thèmes.
+- Authentification e-mail + mot de passe : connexion, inscription (confirmation d'e-mail), mot de passe oublié, réinitialisation, déconnexion ; messages d'erreur en français sans détail technique.
+- Aiguillage des écrans selon la session (`Stack.Protected`) ; cache vidé à la déconnexion.
+- Accueil connecté provisoire lisant le profil et les foyers sur le serveur (RLS).
+- Parcours web simulé (`e2e/auth-web.cjs`, Playwright).
+
+## Phase 1 : socle
 
 ### Ajouté
 - Projet Expo SDK 58, TypeScript strict, Expo Router, cibles Android et web (PWA).

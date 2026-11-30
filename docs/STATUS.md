@@ -4,8 +4,9 @@ Statuts : NOT STARTED · IN PROGRESS · IMPLEMENTED · TESTED · VALIDATED · BL
 
 | # | Module | Statut | Remarques |
 | --- | --- | --- | --- |
+| — | Design system | IMPLEMENTED | Jetons, thème clair/sombre, composants de base, contrastes AA testés |
 | 0 | Socle (projet, CI, déploiement) | IN PROGRESS | Dépôt, CI, version web et base Supabase (Paris) en place ; premier APK Android en attente |
-| 1 | Authentification | NOT STARTED | Client et stockage de session prêts |
+| 1 | Authentification | IMPLEMENTED | Connexion, inscription avec confirmation d'e-mail, mot de passe oublié, déconnexion, aiguillage des écrans ; tests unitaires et parcours web simulé |
 | 2 | Foyers | IMPLEMENTED (base) | Côté base uniquement, testé ; pas encore d'écrans |
 | 3 | Rôles et permissions | IMPLEMENTED (base) | Côté base uniquement, testé ; pas encore d'écrans |
 | 4 | Tableau de bord | NOT STARTED | |
