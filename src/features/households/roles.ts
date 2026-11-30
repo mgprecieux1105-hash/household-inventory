@@ -35,3 +35,10 @@ export function canRemove(myRole: RoleKey, myId: string, target: { userId: strin
 export function isRoleKey(v: unknown): v is RoleKey {
   return v === 'owner' || v === 'admin' || v === 'member' || v === 'viewer';
 }
+
+/** Droits d'écran (miroir de public.role_permissions). */
+export const can = {
+  writeInventory: (role?: RoleKey) => role === 'owner' || role === 'admin' || role === 'member',
+  deleteInventory: (role?: RoleKey) => role === 'owner' || role === 'admin',
+  writeShopping: (role?: RoleKey) => role === 'owner' || role === 'admin' || role === 'member',
+};

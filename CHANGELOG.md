@@ -1,6 +1,18 @@
 # Changelog
 
-## [Non publié] — Phase 3 : foyers
+## [Non publié] — Phase 4 : inventaire et courses
+
+### Ajouté
+- Migration `inventory_shopping` : tables `items`, `stock_movements` (historique), `shopping_items` ; RLS par permission ; fonctions `save_item`, `adjust_stock` (jamais sous zéro, idempotente), `delete_item`, `add_shopping_item`, `set_shopping_checked` (peut ranger l'achat dans le stock), `delete_shopping_item`, `clear_checked_shopping`, `add_low_stock_to_shopping`.
+- 15 tests de sécurité et de cohérence de la base (isolation, rôles, idempotence, stock ≥ 0, courses).
+- Onglets du foyer : Stock, Courses, Membres. Ouverture directe du foyer quand il n'y en a qu'un.
+- Stock : recherche sans accents, filtres (emplacement, à racheter, bientôt périmés), alertes, +/− en un geste.
+- Fiche produit : modification, correction de quantité, « tout jeter », ajout aux courses, historique, suppression.
+- Courses : ajout manuel (relié au stock si le nom correspond), « ajouter ce qui manque », cocher et ranger dans le stock.
+- Composants `Chips`, `IconButton`, `Checkbox` ; rafraîchissement automatique toutes les 30 s et au retour dans l'app.
+- Parcours web simulé `e2e/inventory-web.cjs`.
+
+## Phase 3 : foyers
 
 ### Ajouté
 - Accueil listant mes foyers avec mon rôle ; création d'un foyer.
