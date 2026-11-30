@@ -24,7 +24,8 @@ jobs:
     env:
       SUPABASE_ACCESS_TOKEN: ${{ secrets.SUPABASE_ACCESS_TOKEN }}
       SUPABASE_DB_PASSWORD: ${{ secrets.SUPABASE_DB_PASSWORD }}
-      SUPABASE_PROJECT_REF: ${{ secrets.SUPABASE_PROJECT_REF }}
+      # Identifiant du projet (non secret : il figure dans l'URL publique de l'API).
+      SUPABASE_PROJECT_REF: mptqtjxgzlvjlvxtvgey
     steps:
       - uses: actions/checkout@v4
         with:
