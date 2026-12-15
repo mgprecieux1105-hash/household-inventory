@@ -2,6 +2,7 @@
   "expo": {
     "name": "Household Inventory",
     "slug": "household-inventory",
+    "owner": "mgprecieux",
     "version": "1.0.0",
     "orientation": "portrait",
     "icon": "./assets/images/icon.png",
@@ -35,7 +36,13 @@
           "imageWidth": 76
         }
       ],
-      "expo-secure-store"
+      "expo-secure-store",
+      [
+        "expo-notifications",
+        {
+          "color": "#2F6B4F"
+        }
+      ]
     ],
     "experiments": {
       "typedRoutes": true,

@@ -2,7 +2,9 @@ import type { Session } from '@supabase/supabase-js';
 import { useQueryClient } from '@tanstack/react-query';
 import { createContext, useContext, useEffect, useMemo, useState, type PropsWithChildren } from 'react';
 
+import { cancelAllReminders } from '@/features/notifications/scheduler';
 import { supabase } from '@/lib/supabase';
+import { queryPersister } from '@/providers/query-provider';
 
 type AuthState = {
   /** false si l'app n'a pas l'adresse du serveur (variables absentes). */
@@ -39,7 +41,12 @@ export function AuthProvider({ children }: PropsWithChildren) {
       setSession(next);
       if (event === 'PASSWORD_RECOVERY') setRecovering(true);
       // Aucune donnée d'un compte ne doit rester en cache pour le suivant.
-      if (event === 'SIGNED_OUT') queryClient.clear();
+      if (event === 'SIGNED_OUT') {
+        queryClient.clear();
+        // Le cache hors ligne aussi : le compte suivant ne doit rien en hériter.
+        queryPersister.removeClient();
+        cancelAllReminders().catch(() => {});
+      }
     });
     return () => {
       active = false;

@@ -5,7 +5,14 @@ import { supabase } from '@/lib/supabase';
 
 import { isRoleKey, ROLE_RANK, type RoleKey } from './roles';
 
-export type Household = { id: string; name: string; role: RoleKey };
+export type Household = {
+  id: string;
+  name: string;
+  role: RoleKey;
+  createdAt: string | null;
+  /** Fréquence de l'inventaire périodique en jours (null : pas de rappel). */
+  inventoryEveryDays: number | null;
+};
 export type Member = { userId: string; role: RoleKey; displayName: string; joinedAt: string };
 export type Invitation = { id: string; email: string; role: RoleKey; expiresAt: string };
 
@@ -30,14 +37,26 @@ export function useMyHouseholds() {
     queryFn: async (): Promise<Household[]> => {
       const { data, error } = await client()
         .from('household_members')
-        .select('role_key, households!inner(id, name)')
+        .select('role_key, households!inner(id, name, created_at, settings)')
         .eq('user_id', uid!)
         .eq('status', 'active');
       if (error) throw error;
       return (data ?? [])
         .map((row) => {
-          const h = row.households as unknown as { id: string; name: string };
-          return { id: h.id, name: h.name, role: isRoleKey(row.role_key) ? row.role_key : 'viewer' } as Household;
+          const h = row.households as unknown as {
+            id: string;
+            name: string;
+            created_at?: string;
+            settings?: { inventory_every_days?: unknown } | null;
+          };
+          const every = Number(h.settings?.inventory_every_days);
+          return {
+            id: h.id,
+            name: h.name,
+            role: isRoleKey(row.role_key) ? row.role_key : 'viewer',
+            createdAt: h.created_at ?? null,
+            inventoryEveryDays: Number.isInteger(every) && every > 0 ? every : null,
+          } as Household;
         })
         .sort((a, b) => a.name.localeCompare(b.name, 'fr'));
     },

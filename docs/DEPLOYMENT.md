@@ -36,15 +36,18 @@ Le service d'e-mail intégré de Supabase est limité à quelques envois par heu
 
 1. Ouvrir l'adresse du site dans **Safari** (pas Chrome).
 2. Bouton Partager → **Sur l'écran d'accueil** → Ajouter.
-3. Toujours ouvrir l'app depuis cette icône : c'est la condition pour recevoir les notifications et garder la session.
+3. Toujours ouvrir l'app depuis cette icône : c'est la condition pour garder la session et le mode hors ligne. (Les rappels sur l'écran verrouillé n'existent que sur Android pour l'instant.)
 
 ## 3. Android — EAS Build
 
+Projet Expo : `@mgprecieux/household-inventory` (champ `owner` de `app.json`), relié au dépôt GitHub. Les builds se lancent depuis expo.dev (ou le connecteur Expo de Claude) sur la branche `main`, profil `preview` ou `production`.
+
+L'URL Supabase et la clé publishable sont écrites dans `eas.json` (champ `env` des profils) : elles sont publiques par nature et déjà présentes dans chaque app livrée. La clé secrète n'est jamais dans le dépôt.
+
+En ligne de commande, si besoin :
+
 ```bash
 npx eas-cli@latest login
-npx eas-cli@latest init                 # lie le projet à ton compte Expo
-npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_URL --value ...
-npx eas-cli@latest env:create --environment preview --name EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY --value ...
 npx eas-cli@latest build -p android --profile preview
 ```
 

@@ -17,6 +17,7 @@ import {
   useToggleShopping,
   type ShoppingItem,
 } from '@/features/shopping/api';
+import { OfflineBanner } from '@/features/offline/offline-banner';
 import { serverErrorMessage } from '@/lib/server-errors';
 
 /** Onglet Courses : liste partagée du foyer. */
@@ -79,6 +80,7 @@ export default function ShoppingScreen() {
   return (
     <Screen>
       <AppText variant="title">Courses</AppText>
+      <OfflineBanner />
       {error && <Banner tone="danger" message={serverErrorMessage(error)} />}
 
       {canWrite && (

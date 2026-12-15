@@ -65,7 +65,12 @@ async function fake(route) {
     case '/rest/v1/items':
       return json(route, [...db.items].sort((a, b) => a.name.localeCompare(b.name)));
     case '/rest/v1/stock_movements':
-      return json(route, db.movements.filter((m) => m.item_id === q.get('item_id').slice(3)).reverse());
+      return q.get('item_id')
+        ? json(route, db.movements.filter((m) => m.item_id === q.get('item_id').slice(3)).reverse())
+        : json(route, db.movements.map((m) => ({ ...m, item_name: db.items.find((i) => i.id === m.item_id)?.name ?? '?' })).reverse());
+    case '/rest/v1/inventory_sessions':
+    case '/rest/v1/inventory_counts':
+      return json(route, []);
     case '/rest/v1/shopping_items':
       return json(route, db.shopping);
     case '/rest/v1/rpc/save_item': {
@@ -125,9 +130,11 @@ async function fake(route) {
   await page.getByLabel('Adresse e-mail').fill(me.email);
   await page.getByLabel('Mot de passe', { exact: true }).fill('motdepasse1');
   await page.getByRole('button', { name: 'Se connecter' }).click();
-  // Un seul foyer : ouverture directe sur le stock.
-  await page.getByText('Le stock est vide').waitFor();
+  // Un seul foyer : ouverture directe sur l'accueil du foyer.
+  await page.getByText('Ajoutez vos produits pour suivre les dates et les quantités.').waitFor();
   console.log('ouverture directe du foyer ->', page.url());
+  await page.getByRole('tab', { name: /Stock/ }).click();
+  await page.getByText('Le stock est vide').waitFor();
 
   // Ajout d'un produit avec erreurs de saisie puis correction.
   await page.getByRole('button', { name: '+ Ajouter un produit' }).click();
@@ -145,12 +152,12 @@ async function fake(route) {
   await page.getByRole('radio', { name: 'Produits laitiers' }).click();
   await shot('i1-formulaire');
   await page.getByRole('button', { name: 'Ajouter au stock' }).click();
-  await page.getByText('2 bouteilles').waitFor();
+  await page.getByText('2 bouteilles', { exact: true }).waitFor();
   await page.getByText('1 produit à racheter · 1 bientôt périmé').waitFor();
   console.log('produit ajouté, alertes affichées');
 
   await page.getByRole('button', { name: 'Ajouter 1 bouteille de Lait' }).click();
-  await page.getByText('3 bouteilles').waitFor();
+  await page.getByText('3 bouteilles', { exact: true }).waitFor();
   await page.getByRole('button', { name: 'Retirer 1 bouteille de Lait' }).click();
   await page.getByRole('button', { name: 'Retirer 1 bouteille de Lait' }).click();
   await page.getByText('1 bouteille', { exact: true }).waitFor();
@@ -191,7 +198,7 @@ async function fake(route) {
   await page.getByRole('button', { name: 'Retirer les articles cochés' }).click();
   await page.getByText('À acheter (1)').waitFor();
   await page.getByRole('tab', { name: /Stock/ }).click();
-  await page.getByText('7,5 bouteilles').waitFor();
+  await page.getByText('7,5 bouteilles', { exact: true }).waitFor();
   console.log('retour au stock : 7,5 bouteilles');
   if (process.env.DEBUG_TABS) console.log(await page.evaluate(() => {
     const el = [...document.querySelectorAll('div')].find((d) => d.textContent === 'Courses' && d.children.length === 0);

@@ -5,11 +5,11 @@ import { AppText, Banner, Button, Card, ListItem, Screen } from '@/components/ui
 import { useAuth } from '@/features/auth/auth-provider';
 import { useProfile } from '@/features/auth/use-profile';
 import { useMyHouseholds } from '@/features/households/api';
+import { autoOpen } from '@/features/households/auto-open';
 import { pendingInvite } from '@/features/households/pending-invite';
 import { ROLE_LABEL } from '@/features/households/roles';
+import { OfflineBanner } from '@/features/offline/offline-banner';
 
-// Ouverture directe du foyer au lancement quand il n'y en a qu'un (une fois par session).
-let autoOpened = false;
 
 /** Accueil : mes foyers. */
 export default function HomeScreen() {
@@ -26,8 +26,8 @@ export default function HomeScreen() {
 
   useEffect(() => {
     // Décidé une seule fois, au premier chargement de la liste.
-    if (autoOpened || !households.data) return;
-    autoOpened = true;
+    if (!autoOpen.pending() || !households.data) return;
+    autoOpen.markDone();
     if (households.data.length !== 1) return;
     pendingInvite.read().then((code) => {
       if (!code) router.push({ pathname: '/foyer/[id]', params: { id: households.data![0].id } });
@@ -37,6 +37,7 @@ export default function HomeScreen() {
   return (
     <Screen>
       <AppText variant="title">{profile.data ? `Bonjour, ${profile.data.display_name}` : 'Bonjour'}</AppText>
+      <OfflineBanner />
       {(profile.isError || households.isError) && (
         <Banner tone="danger" message="Impossible de lire vos données sur le serveur. Réessayez plus tard." />
       )}
@@ -68,6 +69,7 @@ export default function HomeScreen() {
       <Card>
         <AppText variant="heading">Votre compte</AppText>
         <AppText tone="secondary">{session?.user.email}</AppText>
+        <Button variant="secondary" label="Rappels et compte" onPress={() => router.push('/compte')} />
         <Button variant="ghost" label="Se déconnecter" onPress={signOut} />
       </Card>
     </Screen>

@@ -10,7 +10,7 @@ Une seule base de code Expo (React Native + TypeScript) produit les deux clients
 
 ## État du projet
 
-Phase 1 (socle) en cours. Voir [CHANGELOG.md](CHANGELOG.md) et [docs/STATUS.md](docs/STATUS.md).
+Phases 1 à 5 livrées (socle, comptes, foyers, stock et courses, accueil, inventaire périodique, statistiques, rappels, hors ligne, suppression de compte). Voir [CHANGELOG.md](CHANGELOG.md) et [docs/STATUS.md](docs/STATUS.md).
 
 ## Démarrer en local
 
