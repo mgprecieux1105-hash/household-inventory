@@ -11,11 +11,19 @@
       "environment": "development"
     },
     "preview": {
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://bbioidwljyflnkygcaxt.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_PPKkbfd1FcgbLwCRKRNcsg_UG6OjPVG"
+      },
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "environment": "preview"
     },
     "production": {
+      "env": {
+        "EXPO_PUBLIC_SUPABASE_URL": "https://bbioidwljyflnkygcaxt.supabase.co",
+        "EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY": "sb_publishable_PPKkbfd1FcgbLwCRKRNcsg_UG6OjPVG"
+      },
       "distribution": "internal",
       "android": { "buildType": "apk" },
       "autoIncrement": true,
