@@ -6,8 +6,11 @@ import { Platform } from 'react-native';
 
 import type { Reminder } from './plan';
 
-/** Android : rappels programmés sur l'appareil (aucun serveur nécessaire). */
-export const notificationsSupported = Platform.OS === 'android';
+/**
+ * Applications Android et iPhone (Xcode) : rappels programmés sur l'appareil
+ * (notifications locales, aucun serveur ni compte Apple payant nécessaire).
+ */
+export const notificationsSupported = Platform.OS === 'android' || Platform.OS === 'ios';
 
 const CHANNEL = 'rappels';
 
@@ -29,7 +32,7 @@ async function ensureChannel() {
   });
 }
 
-/** Demande l'autorisation (Android 13+) ; vrai si les notifications sont permises. */
+/** Demande l'autorisation (Android 13+, iPhone) ; vrai si les notifications sont permises. */
 export async function requestPermission(): Promise<boolean> {
   await ensureChannel();
   const current = await Notifications.getPermissionsAsync();

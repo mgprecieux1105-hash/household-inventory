@@ -27,6 +27,8 @@ Le service d'e-mail intégré de Supabase est limité à quelques envois par heu
 
 ## 2. Version web (iPhone) — Vercel
 
+> Variante native : installer l'app sur iPhone avec Xcode et un identifiant Apple gratuit, voir [IPHONE_XCODE.md](IPHONE_XCODE.md).
+
 1. Importer le dépôt dans Vercel (la configuration est dans `vercel.json`).
 2. Variables d'environnement (déjà configurées) : `EXPO_PUBLIC_SUPABASE_URL`, `EXPO_PUBLIC_SUPABASE_PUBLISHABLE_KEY`.
    Adresse de production : https://household-inventory-one.vercel.app

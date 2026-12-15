@@ -9,7 +9,7 @@ import { notificationsSupported, syncReminders } from './scheduler';
 import { useInventoryDue } from './use-inventory-due';
 
 /**
- * Reprogramme les rappels du foyer à chaque mise à jour du stock (Android).
+ * Reprogramme les rappels du foyer à chaque mise à jour du stock (Android et iPhone).
  * Les rappels portent sur les données connues à ce moment-là.
  */
 export function ReminderSync({ householdId }: { householdId: string }) {

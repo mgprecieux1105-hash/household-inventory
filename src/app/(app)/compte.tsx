@@ -1,5 +1,6 @@
 import { router } from 'expo-router';
 import { useState } from 'react';
+import { Platform } from 'react-native';
 
 import { AppText, Banner, Button, Card, Checkbox, Chips, Screen, TextField } from '@/components/ui';
 import { useDeleteAccount } from '@/features/account/api';
@@ -58,7 +59,11 @@ export default function AccountScreen() {
               {denied && (
                 <Banner
                   tone="danger"
-                  message="Les notifications sont bloquées pour l’app. Autorisez-les dans les réglages Android (Applications › Household Inventory › Notifications)."
+                  message={
+                    Platform.OS === 'ios'
+                      ? 'Les notifications sont bloquées pour l’app. Autorisez-les dans Réglages › Notifications › Household Inventory.'
+                      : 'Les notifications sont bloquées pour l’app. Autorisez-les dans les réglages Android (Applications › Household Inventory › Notifications).'
+                  }
                 />
               )}
               {p.enabled && (
@@ -74,8 +79,8 @@ export default function AccountScreen() {
         ) : (
           <AppText tone="secondary">
             Sur iPhone (version web), les alertes s’affichent dans l’accueil de chaque foyer : produits périmés ou
-            bientôt périmés, à racheter, inventaire à faire. Les rappels sur l’écran verrouillé sont disponibles sur
-            l’application Android.
+            bientôt périmés, à racheter, inventaire à faire. Les rappels sur l’écran verrouillé sont disponibles dans
+            l’application installée (Android, ou iPhone via Xcode).
           </AppText>
         )}
       </Card>
