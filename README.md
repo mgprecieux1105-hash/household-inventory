@@ -4,6 +4,7 @@ Application privée de gestion du stock alimentaire domestique, multi-foyers.
 
 - **Android** : application native (APK installé directement, sans Play Store).
 - **iPhone** : version web installable sur l'écran d'accueil (PWA), sans App Store ni compte Apple Developer.
+  Ou application native installée depuis un Mac avec Xcode et un identifiant Apple gratuit (à réinstaller tous les 7 jours) : voir [docs/IPHONE_XCODE.md](docs/IPHONE_XCODE.md).
 - **Backend** : Supabase (PostgreSQL, Auth, Storage) hébergé en UE (Paris).
 
 Une seule base de code Expo (React Native + TypeScript) produit les deux clients.
