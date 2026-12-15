@@ -44,6 +44,11 @@
         }
       ]
     ],
+    "extra": {
+      "eas": {
+        "projectId": "b4a12acd-17d3-4fed-ac00-ed97d9d2323c"
+      }
+    },
     "experiments": {
       "typedRoutes": true,
       "reactCompiler": true
