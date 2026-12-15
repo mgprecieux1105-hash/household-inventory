@@ -66,7 +66,7 @@ async function fake(route) {
     const hid = q.get('household_id').slice(3);
     return json(route, db.invitations.filter((i) => i.household_id === hid && !i.accepted).map(({ id, email, role_key, expires_at }) => ({ id, email, role_key, expires_at })));
   }
-  if (url.pathname === '/rest/v1/items' || url.pathname === '/rest/v1/shopping_items') return json(route, []);
+  if (['items', 'shopping_items', 'stock_movements', 'inventory_sessions', 'inventory_counts'].some((t) => url.pathname === `/rest/v1/${t}`)) return json(route, []);
   if (url.pathname === '/rest/v1/rpc/create_household') {
     const { p_name } = JSON.parse(req.postData());
     const id = 'h' + (db.households.length + 1);
@@ -114,7 +114,7 @@ async function fake(route) {
   await page.getByText('Donnez un nom au foyer.').waitFor();
   await page.getByLabel('Nom du foyer').fill('Maison');
   await page.getByRole('button', { name: 'Créer le foyer' }).click();
-  await page.getByText('Le stock est vide').waitFor();
+  await page.getByText('Ajoutez vos produits pour suivre les dates et les quantités.').waitFor();
   await shot('h1b-stock');
   await page.getByRole('tab', { name: /Membres/ }).click();
   await page.getByText('Votre rôle : Propriétaire').waitFor();
@@ -145,7 +145,7 @@ async function fake(route) {
   await page.getByRole('button', { name: 'Rejoindre le foyer' }).waitFor();
   await shot('h4-rejoindre');
   await page.getByRole('button', { name: 'Rejoindre le foyer' }).click();
-  await page.getByText('Le stock est vide').waitFor();
+  await page.getByText('Ajoutez vos produits pour suivre les dates et les quantités.').waitFor();
   await page.getByRole('tab', { name: /Membres/ }).click();
   await page.getByText('Votre rôle : Administrateur').waitFor();
   await page.getByText('Sam (vous)').waitFor();

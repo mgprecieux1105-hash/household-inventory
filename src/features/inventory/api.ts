@@ -3,7 +3,7 @@ import { randomUUID } from 'expo-crypto';
 
 import { supabase } from '@/lib/supabase';
 
-import type { Category, Location, Unit } from './constants';
+import type { Category, Location, MovementReason, Unit } from './constants';
 
 export type Item = {
   id: string;
@@ -22,7 +22,7 @@ export type Movement = {
   id: number;
   delta: number;
   quantityAfter: number;
-  reason: 'creation' | 'ajout' | 'consommation' | 'correction' | 'perte' | 'courses';
+  reason: MovementReason;
   actorId: string | null;
   createdAt: string;
 };
@@ -148,25 +148,33 @@ export function useSaveItem(householdId: string) {
 
 export type AdjustReason = 'ajout' | 'consommation' | 'correction' | 'perte';
 
+export type AdjustVars = { itemId: string; delta: number; reason: AdjustReason; clientId: string };
+
+/** Clé des gestes de stock : rejoués après un redémarrage s'ils ont été faits hors ligne. */
+export const ADJUST_STOCK_KEY = ['stock', 'adjust'] as const;
+
+export async function adjustStockRequest(v: AdjustVars): Promise<number> {
+  const { data, error } = await client().rpc('adjust_stock', {
+    p_item: v.itemId,
+    p_delta: v.delta,
+    p_reason: v.reason,
+    p_client_id: v.clientId,
+  });
+  if (error) throw error;
+  return Number(data);
+}
+
 /**
  * +/− sur le stock, affiché immédiatement (mise à jour optimiste) puis
  * confirmé par le serveur. Chaque geste porte une clé unique : s'il est
- * renvoyé (réseau instable), il n'est compté qu'une fois.
+ * renvoyé (réseau instable), il n'est compté qu'une fois. Hors ligne, le
+ * geste attend le retour du réseau (et survit à la fermeture de l'app).
  */
 export function useAdjustStock(householdId: string) {
   const qc = useQueryClient();
   const key = inventoryKeys.items(householdId);
-  return useMutation({
-    mutationFn: async (v: { itemId: string; delta: number; reason: AdjustReason; clientId: string }) => {
-      const { data, error } = await client().rpc('adjust_stock', {
-        p_item: v.itemId,
-        p_delta: v.delta,
-        p_reason: v.reason,
-        p_client_id: v.clientId,
-      });
-      if (error) throw error;
-      return Number(data);
-    },
+  return useMutation<number, Error, AdjustVars, { previous?: Item[] }>({
+    mutationKey: ADJUST_STOCK_KEY,
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: key });
       const previous = qc.getQueryData<Item[]>(key);
@@ -181,6 +189,7 @@ export function useAdjustStock(householdId: string) {
     onSuccess: (quantity, v) => {
       qc.setQueryData<Item[]>(key, (items) => items?.map((i) => (i.id === v.itemId ? { ...i, quantity } : i)));
       qc.invalidateQueries({ queryKey: inventoryKeys.movements(v.itemId) });
+      qc.invalidateQueries({ queryKey: ['household', householdId, 'activity'] });
     },
   });
 }

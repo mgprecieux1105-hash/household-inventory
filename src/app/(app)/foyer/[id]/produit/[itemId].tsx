@@ -8,19 +8,12 @@ import { useHouseholdId } from '@/features/households/household-context';
 import { useHousehold, useMembers } from '@/features/households/api';
 import { can } from '@/features/households/roles';
 import { newClientId, useAdjustStock, useDeleteItem, useItem, useMovements, useSaveItem } from '@/features/inventory/api';
-import { formatQuantity, parseNumberFr } from '@/features/inventory/constants';
+import { formatQuantity, MOVEMENT_REASONS, parseNumberFr } from '@/features/inventory/constants';
 import { ItemForm } from '@/features/inventory/item-form';
 import { useAddShopping } from '@/features/shopping/api';
 import { serverErrorMessage } from '@/lib/server-errors';
 
-const REASONS = {
-  creation: 'Ajout initial',
-  ajout: 'Ajout',
-  consommation: 'Consommé',
-  correction: 'Correction',
-  perte: 'Jeté',
-  courses: 'Courses',
-} as const;
+const REASONS = MOVEMENT_REASONS;
 
 const when = (iso: string) =>
   new Date(iso).toLocaleString('fr-FR', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
@@ -42,7 +35,7 @@ export default function ItemScreen() {
   const [saved, setSaved] = useState(false);
   const [addedToList, setAddedToList] = useState(false);
 
-  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/foyer/[id]', params: { id } }));
+  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/foyer/[id]/stock', params: { id } }));
 
   if (item.isPending || household.isPending) return <LoadingView />;
   if (!item.data) {

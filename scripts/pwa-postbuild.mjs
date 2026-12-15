@@ -13,6 +13,7 @@ const TAGS = [
   '<meta name="apple-mobile-web-app-title" content="Inventaire"/>',
   '<link rel="manifest" href="/manifest.webmanifest"/>',
   '<link rel="apple-touch-icon" href="/apple-touch-icon.png"/>',
+  '<script src="/sw-register.js" defer></script>',
 ].join('');
 
 function htmlFiles(dir) {
@@ -36,6 +37,24 @@ for (const file of htmlFiles(DIST)) {
   count++;
 }
 console.log(`PWA : balises ajoutées à ${count} page(s).`);
+
+// Service worker : un identifiant de build par déploiement, pour que chaque
+// mise en ligne remplace l'ancien cache.
+const swPath = join(DIST, 'sw.js');
+const sw = readFileSync(swPath, 'utf8');
+if (!sw.includes('__BUILD_ID__') || !sw.includes('__PRECACHE__')) throw new Error('sw.js : marqueurs absents');
+const buildId = process.env.VERCEL_GIT_COMMIT_SHA?.slice(0, 12) || Date.now().toString(36);
+const allFiles = (dir) =>
+  readdirSync(dir).flatMap((name) => {
+    const p = join(dir, name);
+    return statSync(p).isDirectory() ? allFiles(p) : [p];
+  });
+const precache = ['_expo/static', 'assets']
+  .flatMap((d) => allFiles(join(DIST, d)))
+  .filter((f) => !f.endsWith('.map'))
+  .map((f) => '/' + f.slice(DIST.length).split('\\').join('/'));
+writeFileSync(swPath, sw.replaceAll('__BUILD_ID__', buildId).replace('__PRECACHE__', JSON.stringify(precache)));
+console.log(`Service worker : cache ${buildId}, ${precache.length} fichiers.`);
 
 // Vérifie que chaque script inline est autorisé par la CSP de vercel.json.
 // Sans ce contrôle, une mise à jour d'Expo pourrait casser l'app en silence.

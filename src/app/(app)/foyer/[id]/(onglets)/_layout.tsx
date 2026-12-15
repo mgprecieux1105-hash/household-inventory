@@ -13,7 +13,7 @@ const icon = (glyph: string) =>
     );
   };
 
-/** Onglets d'un foyer : stock, courses, membres. */
+/** Onglets d'un foyer : accueil, stock, courses, statistiques, membres. */
 export default function HouseholdTabs() {
   const c = useTheme();
   const insets = useSafeAreaInsets();
@@ -31,11 +31,13 @@ export default function HouseholdTabs() {
           paddingBottom: 6 + insets.bottom,
         },
         tabBarItemStyle: { height: 56 },
-        tabBarLabelStyle: { fontSize: 13, lineHeight: 18, fontWeight: '600' },
+        tabBarLabelStyle: { fontSize: 12, lineHeight: 18, fontWeight: '600' },
       }}
     >
-      <Tabs.Screen name="index" options={{ title: 'Stock', tabBarIcon: icon('📦') }} />
+      <Tabs.Screen name="index" options={{ title: 'Accueil', tabBarIcon: icon('🏠') }} />
+      <Tabs.Screen name="stock" options={{ title: 'Stock', tabBarIcon: icon('📦') }} />
       <Tabs.Screen name="courses" options={{ title: 'Courses', tabBarIcon: icon('🛒') }} />
+      <Tabs.Screen name="stats" options={{ title: 'Stats', tabBarIcon: icon('📊') }} />
       <Tabs.Screen name="membres" options={{ title: 'Membres', tabBarIcon: icon('👥') }} />
     </Tabs>
   );

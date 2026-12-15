@@ -41,4 +41,5 @@ export const can = {
   writeInventory: (role?: RoleKey) => role === 'owner' || role === 'admin' || role === 'member',
   deleteInventory: (role?: RoleKey) => role === 'owner' || role === 'admin',
   writeShopping: (role?: RoleKey) => role === 'owner' || role === 'admin' || role === 'member',
+  manageInventorySessions: (role?: RoleKey) => role === 'owner' || role === 'admin',
 };

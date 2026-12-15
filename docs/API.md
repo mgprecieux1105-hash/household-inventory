@@ -18,6 +18,13 @@ Appel depuis l'app : `supabase.rpc('<nom>', { ...paramètres })`. Toutes exigent
 | `delete_shopping_item` | `p_id` | `shopping.write` | — |
 | `clear_checked_shopping` | `p_household` | `shopping.write` | nombre d'articles retirés |
 | `add_low_stock_to_shopping` | `p_household` | `shopping.write` et `inventory.read` | nombre d'articles ajoutés |
+| `start_inventory` | `p_household` | `sessions.manage` | id de la session ; photographie les quantités ; une seule session ouverte par foyer (23505 sinon) |
+| `set_inventory_count` | `p_session`, `p_item`, `p_counted` (null = effacer) | `inventory.write`, session ouverte | — ; ajoute le produit s'il a été créé après le début |
+| `validate_inventory` | `p_session` | `sessions.manage` | nombre de corrections ; chaque produit compté prend la quantité comptée (motif « inventaire ») |
+| `cancel_inventory` | `p_session` | `sessions.manage` | — |
+| `set_inventory_frequency` | `p_household`, `p_days` (1 à 365, null = pas de rappel) | `sessions.manage` | — (`households.settings.inventory_every_days`) |
+| `household_stats` | `p_household`, `p_days` (1 à 366) | `inventory.read` | JSON : mouvements par motif, top consommés, pertes, par catégorie, par semaine, achats, état du stock |
+| `delete_my_account` | — | être connecté | — ; transfère ou supprime ses foyers puis supprime le compte |
 
 ## Codes d'erreur
 

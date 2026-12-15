@@ -33,6 +33,15 @@ Appliquée en production le 30 novembre 2026, collée dans l'éditeur SQL de Sup
 
 Lecture : `inventory.read` pour `items` et `stock_movements`, `shopping.read` pour `shopping_items`. Aucune écriture directe : tout passe par les fonctions de [API.md](API.md).
 
+## Migration `20261215090000_inventory_sessions_stats_account` — inventaire périodique, statistiques, suppression de compte
+
+| Table | Rôle | Contraintes principales |
+| --- | --- | --- |
+| `inventory_sessions` | Inventaires d'un foyer | Statut `open`, `validated` ou `cancelled` ; une seule session ouverte par foyer ; nombre de corrections à la validation |
+| `inventory_counts` | Une ligne par produit et par session | Quantité prévue (photo au lancement) et quantité comptée (≥ 0, facultative) |
+
+Lecture : `inventory.read`. Écriture : fonctions de [API.md](API.md). Nouveau motif de mouvement `inventaire`. `household_stats` s'exécute avec les droits de l'appelant (RLS). `delete_my_account` est la seule fonction qui supprime une ligne de `auth.users`. Le déclencheur du journal d'audit laisse passer les actions en cascade des clés étrangères (suppression d'un foyer, anonymisation `actor_id`) mais refuse toujours toute modification directe.
+
 ## À venir
 
-Sessions d'inventaire, statistiques, notifications : voir le schéma cible dans le document d'architecture validé.
+Export des données, purge des invitations expirées : voir le schéma cible dans le document d'architecture validé.

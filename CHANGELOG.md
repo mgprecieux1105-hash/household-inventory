@@ -1,5 +1,22 @@
 # Changelog
 
+## [Non publié] — Phase 5 : accueil, inventaire périodique, statistiques, rappels, hors ligne, suppression de compte
+
+### Ajouté
+- Migration `inventory_sessions_stats_account` : tables `inventory_sessions` et `inventory_counts` (RLS), motif de mouvement `inventaire`, fonctions `start_inventory`, `set_inventory_count`, `validate_inventory`, `cancel_inventory`, `set_inventory_frequency`, `household_stats`, `delete_my_account`. Le journal d'audit accepte désormais les suppressions/anonymisations en cascade (toujours non modifiable en direct).
+- 9 tests de base : inventaire (droits, une session à la fois, comptage à plusieurs, validation tracée), statistiques, suppression de compte (transfert de propriété ou suppression du foyer).
+- Onglet Accueil du foyer : chiffres clés, périmés, à consommer vite, à racheter, inventaire, activité récente.
+- Onglet Stats : consommations, ajouts, achats, gaspillage, produits les plus consommés, par catégorie, par semaine (7 jours, 30 jours, 3 mois).
+- Écran Inventaire : lancer (propriétaire/admin), compter à plusieurs (« C'est juste » ou quantité), écarts, valider ou abandonner, fréquence du rappel, historique.
+- Rappels Android programmés sur le téléphone (veille de la péremption, à racheter, inventaire dû), heure et types réglables ; un appui ouvre le foyer. Sur iPhone (web), alertes dans l'accueil du foyer.
+- Mode hors ligne : données en cache sur l'appareil (7 jours), +/−, coches de courses et comptages possibles sans réseau puis envoyés au retour (même après fermeture de l'app), bandeau « Hors ligne ». PWA : service worker, l'app s'ouvre sans réseau.
+- Écran Compte : rappels, déconnexion, suppression définitive du compte (confirmation par saisie).
+- Parcours web simulé `e2e/features-web.cjs`.
+
+### Corrigé
+- Le cache local est effacé à la déconnexion (aucune donnée ne passe au compte suivant).
+- « Mes foyers » ne renvoie plus dans le foyer après un rechargement de page.
+
 ## [Non publié] — Phase 4 : inventaire et courses
 
 ### Ajouté

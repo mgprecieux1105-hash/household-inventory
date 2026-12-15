@@ -69,20 +69,27 @@ export function useAddShopping(householdId: string) {
   });
 }
 
-/** Cocher / décocher (optimiste) ; addToStock range la quantité achetée dans le stock. */
+export type ToggleVars = { id: string; checked: boolean; addToStock?: number | null; clientId?: string };
+
+/** Clé des coches : rejouées après un redémarrage si elles ont été faites hors ligne. */
+export const TOGGLE_SHOPPING_KEY = ['shopping', 'toggle'] as const;
+
+export async function toggleShoppingRequest(v: ToggleVars): Promise<void> {
+  const { error } = await client().rpc('set_shopping_checked', {
+    p_id: v.id,
+    p_checked: v.checked,
+    p_add_to_stock: v.addToStock ?? null,
+    p_client_id: v.clientId ?? null,
+  });
+  if (error) throw error;
+}
+
+/** Cocher / décocher (optimiste, possible hors ligne) ; addToStock range la quantité achetée dans le stock. */
 export function useToggleShopping(householdId: string) {
   const qc = useQueryClient();
   const key = shoppingKey(householdId);
-  return useMutation({
-    mutationFn: async (v: { id: string; checked: boolean; addToStock?: number | null; clientId?: string }) => {
-      const { error } = await client().rpc('set_shopping_checked', {
-        p_id: v.id,
-        p_checked: v.checked,
-        p_add_to_stock: v.addToStock ?? null,
-        p_client_id: v.clientId ?? null,
-      });
-      if (error) throw error;
-    },
+  return useMutation<void, Error, ToggleVars, { previous?: ShoppingItem[] }>({
+    mutationKey: TOGGLE_SHOPPING_KEY,
     onMutate: async (v) => {
       await qc.cancelQueries({ queryKey: key });
       const previous = qc.getQueryData<ShoppingItem[]>(key);

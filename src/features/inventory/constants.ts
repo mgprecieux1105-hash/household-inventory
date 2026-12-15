@@ -107,3 +107,15 @@ export const searchKey = (s: string) =>
 
 export const isLowStock = (item: { quantity: number; minQuantity: number | null }) =>
   item.minQuantity !== null && item.quantity <= item.minQuantity;
+
+/** Motifs des mouvements de stock (identiques à la contrainte de la base). */
+export const MOVEMENT_REASONS = {
+  creation: 'Ajout initial',
+  ajout: 'Ajout',
+  consommation: 'Consommé',
+  correction: 'Correction',
+  perte: 'Jeté',
+  courses: 'Courses',
+  inventaire: 'Inventaire',
+} as const;
+export type MovementReason = keyof typeof MOVEMENT_REASONS;

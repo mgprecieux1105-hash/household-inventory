@@ -9,7 +9,7 @@ import { serverErrorMessage } from '@/lib/server-errors';
 export default function NewItemScreen() {
   const id = useHouseholdId();
   const save = useSaveItem(id);
-  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/foyer/[id]', params: { id } }));
+  const back = () => (router.canGoBack() ? router.back() : router.replace({ pathname: '/foyer/[id]/stock', params: { id } }));
 
   return (
     <Screen>
